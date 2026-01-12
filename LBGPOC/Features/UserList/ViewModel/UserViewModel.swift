@@ -27,7 +27,7 @@ final class UserViewModel: ObservableObject {
         let isConnected = await networkDetection.isConnectedToInternet()
         guard isConnected else {
             apiCallState = .error
-            self.errorMessage = ApiError.networkError.errorMessage
+            self.errorMessage = ApiError.networkError.errorDescription
             return
         }
         do {

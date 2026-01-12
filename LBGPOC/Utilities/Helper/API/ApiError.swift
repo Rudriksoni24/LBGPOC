@@ -4,7 +4,9 @@
 //
 //  Created by Rudrik on 2026-01-11.
 //
-enum ApiError: Error {
+import Foundation
+
+enum ApiError: Error, Equatable, LocalizedError {
     case invalidURL
     case networkError
     case decodingError
@@ -13,7 +15,7 @@ enum ApiError: Error {
 }
 
 extension ApiError {
-    var errorMessage: String {
+    var errorDescription: String? {
         switch self {
         case .invalidURL:
             return "Invalid URL"

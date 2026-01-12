@@ -28,10 +28,10 @@ class UserService: UserServiceProtocol {
             switch apiError {
             case .invalidURL:
                 throw ApiError.invalidURL
-            case .decodingError:
-                throw ApiError.decodingError
             case .networkError:
                 throw ApiError.networkError
+            case .decodingError:
+                throw ApiError.decodingError
             case .serverError(let code):
                 throw ApiError.serverError(code)
             case .unknown(let message):
