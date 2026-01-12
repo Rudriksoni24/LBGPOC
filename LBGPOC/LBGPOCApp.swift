@@ -9,9 +9,22 @@ import SwiftUI
 
 @main
 struct LBGPOCApp: App {
+    
+    @State private var isJailBroken = false
+    private let detection: JailBreakDetectionProtocol
+    
+    init(){
+        self.detection = JailBreakDetection()
+        self.isJailBroken = detection.isJailBroken
+    }
+    
     var body: some Scene {
         WindowGroup {
-            UsersListView()
+            if isJailBroken{
+                JailBreakView()
+            } else{
+                UsersListView()
+            }
         }
     }
 }
