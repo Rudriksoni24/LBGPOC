@@ -11,7 +11,7 @@ import SwiftUI
 struct LBGPOCApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            UsersListView()
         }
     }
 }
