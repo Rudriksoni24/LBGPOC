@@ -21,6 +21,7 @@ struct UserDetailsView: View {
                     Spacer()
                     Text(user.name ?? "")
                         .foregroundColor(.secondary)
+                        .accessibilityIdentifier("nameValue")
                 }
                 HStack {
                     Image(systemName: "at")
@@ -28,6 +29,7 @@ struct UserDetailsView: View {
                     Text("User Name")
                     Spacer()
                     Text(user.username ?? "")
+                        .accessibilityIdentifier("userNameValue")
                 }
             }
             Section(header: Text("Contact Information")) {
@@ -38,6 +40,7 @@ struct UserDetailsView: View {
                     Spacer()
                     Text(user.email ?? "")
                         .foregroundColor(.secondary)
+                        .accessibilityIdentifier("userEmailValue")
                 }
                 HStack {
                     Image(systemName: "phone.fill")
@@ -45,6 +48,7 @@ struct UserDetailsView: View {
                     Text("Phone")
                     Spacer()
                     Text(user.phone ?? "")
+                        .accessibilityIdentifier("userPhoneValue")
                 }
             }
             Section(header: Text("Address")) {
@@ -55,6 +59,7 @@ struct UserDetailsView: View {
                     Spacer()
                     Text(user.address?.city ?? "")
                         .foregroundColor(.secondary)
+                        .accessibilityIdentifier("userCityValue")
                 }
                 HStack {
                     Image(systemName: "location.fill")
@@ -62,9 +67,11 @@ struct UserDetailsView: View {
                     Text("Zipcode")
                     Spacer()
                     Text(user.address?.zipcode ?? "")
+                        .accessibilityIdentifier("userZipcodeValue")
                 }
             }
         }
+        .navigationTitle("User Profile")
     }
 }
 

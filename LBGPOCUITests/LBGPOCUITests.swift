@@ -38,4 +38,38 @@ final class LBGPOCUITests: XCTestCase {
             XCUIApplication().launch()
         }
     }
+    
+    func testUserDetailsShowsCorrectInformation() throws {
+        
+        let app = XCUIApplication()
+        XCUIDevice.shared.orientation = .portrait
+        
+        let firstUserName = app.staticTexts["Leanne Graham"]
+        XCTAssertTrue(firstUserName.waitForExistence(timeout: 10.0))
+        
+        let userList = app.otherElements.firstMatch
+        let firstRow = userList.children(matching: .any).element(boundBy: 0)
+        
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 3.0))
+        firstRow.tap()
+        
+        XCTAssertTrue(app.staticTexts["Personal Information"].exists)
+        XCTAssertTrue(app.staticTexts["Contact Information"].exists)
+        XCTAssertTrue(app.staticTexts["Address"].exists)
+        
+        let nameValue = app.staticTexts["userNameValue"]
+        let usernameValue = app.staticTexts["userNameValue"]
+        let emailValue = app.staticTexts["userEmailValue"]
+        let phoneValue = app.staticTexts["userPhoneValue"]
+        let cityValue = app.staticTexts["userCityValue"]
+        
+        XCTAssertTrue(nameValue.exists)
+        XCTAssertTrue(usernameValue.exists)
+        XCTAssertTrue(emailValue.exists)
+        XCTAssertTrue(phoneValue.exists)
+        XCTAssertTrue(cityValue.exists)
+        
+        let navTitle = app.staticTexts["User Profile"]
+        XCTAssertTrue(navTitle.exists)
+    }
 }

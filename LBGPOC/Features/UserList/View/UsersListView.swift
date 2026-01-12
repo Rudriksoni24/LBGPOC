@@ -36,10 +36,12 @@ struct UsersListView: View {
                 .listRowSeparator(.hidden)
                 .navigationLinkIndicatorVisibility(.hidden)
                 .scrollContentBackground(.hidden)
+                .accessibilityIdentifier("userRow_\(user.id)")
             }
             .navigationTitle("Users")
             .navigationDestination(for: User.self) { user in
                 UserDetailsView(user: user)
+                    .accessibilityIdentifier("UserDetailsView")
             }
         case .error:
             ErrorView(errorMessage: usersVM.errorMessage ?? "Unknown Error Occurred. Please try after sometime")
