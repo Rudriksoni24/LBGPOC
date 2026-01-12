@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8380A0E42F152A060016C590 /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = 8380A0E32F152A060016C590 /* .swiftlint.yml */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		8380A0382F1366C00016C590 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		8380A02A2F1366BF0016C590 /* LBGPOC.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LBGPOC.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8380A0372F1366C00016C590 /* LBGPOCTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LBGPOCTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8380A0412F1366C00016C590 /* LBGPOCUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LBGPOCUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8380A0E32F152A060016C590 /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +80,7 @@
 		8380A0212F1366BF0016C590 = {
 			isa = PBXGroup;
 			children = (
+				8380A0E32F152A060016C590 /* .swiftlint.yml */,
 				8380A02C2F1366BF0016C590 /* LBGPOC */,
 				8380A03A2F1366C00016C590 /* LBGPOCTests */,
 				8380A0442F1366C00016C590 /* LBGPOCUITests */,
@@ -106,6 +112,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				8380A0E62F152A460016C590 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8380A02C2F1366BF0016C590 /* LBGPOC */,
@@ -195,6 +202,9 @@
 			);
 			mainGroup = 8380A0212F1366BF0016C590;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8380A0E22F1529C20016C590 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8380A02B2F1366BF0016C590 /* Products */;
 			projectDirPath = "";
@@ -212,6 +222,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8380A0E42F152A060016C590 /* .swiftlint.yml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,6 +276,10 @@
 			isa = PBXTargetDependency;
 			target = 8380A0292F1366BF0016C590 /* LBGPOC */;
 			targetProxy = 8380A0422F1366C00016C590 /* PBXContainerItemProxy */;
+		};
+		8380A0E62F152A460016C590 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 8380A0E52F152A460016C590 /* SwiftLintBuildToolPlugin */;
 		};
 /* End PBXTargetDependency section */
 
@@ -578,6 +593,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8380A0E22F1529C20016C590 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SimplyDanny/SwiftLintPlugins";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.63.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8380A0E52F152A460016C590 /* SwiftLintBuildToolPlugin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8380A0E22F1529C20016C590 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */;
+			productName = "plugin:SwiftLintBuildToolPlugin";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8380A0222F1366BF0016C590 /* Project object */;
 }
