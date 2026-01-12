@@ -8,5 +8,5 @@
 import Foundation
 
 protocol ApiClientProtocol {
-    func apiCall<T: Decodable> (endPoint: EndPoint) async throws -> T
+    func apiCall<T: Decodable>(endPoint: EndPoint) async throws -> T
 }

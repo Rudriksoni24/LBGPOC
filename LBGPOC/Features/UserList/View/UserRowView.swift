@@ -11,7 +11,7 @@ struct UserRowView: View {
     let user: User
     
     var body: some View {
-        HStack(alignment: .center, spacing: 15){
+        HStack(alignment: .center, spacing: 15) {
             Text(String(user.id))
                 .padding()
                 .font(.headline)

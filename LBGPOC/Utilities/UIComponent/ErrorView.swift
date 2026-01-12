@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ErrorView: View {
-    let errorMessage : String
+    let errorMessage: String
     var body: some View {
         VStack {
             Image(systemName: "exclamationmark.triangle")

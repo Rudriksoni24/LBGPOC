@@ -7,22 +7,22 @@
 
 import Foundation
 
-enum EndPoint{
-    case User
+enum EndPoint {
+    case user
     
-    var baseURL:URL{
-        guard let url = URL(string: "https://jsonplaceholder.typicode.com/") else{
+    var baseURL: URL {
+        guard let url = URL(string: "https://jsonplaceholder.typicode.com/") else {
             fatalError("Invalid URL")
         }
         return url
     }
-    var path:String{
-        switch self{
-        case .User:
+    var path: String {
+        switch self {
+        case .user:
             return "users"
         }
     }
-    var url:URL{
+    var url: URL {
         var url = self.baseURL
         url.appendPathComponent(self.path)
         return url

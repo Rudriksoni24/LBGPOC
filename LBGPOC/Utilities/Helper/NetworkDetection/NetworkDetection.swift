@@ -12,9 +12,9 @@ protocol NetworkDetectionProtocol {
     func isConnectedToInternet() async -> Bool
 }
 
-final class NetworkDetection: NetworkDetectionProtocol{
+final class NetworkDetection: NetworkDetectionProtocol {
     func isConnectedToInternet() async -> Bool {
-        await withCheckedContinuation{ continuation in
+        await withCheckedContinuation { continuation in
             let monitor = NWPathMonitor()
             monitor.pathUpdateHandler = { path in
                 continuation.resume(returning: path.status == .satisfied)

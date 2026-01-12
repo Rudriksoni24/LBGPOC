@@ -8,7 +8,7 @@ import Foundation
 internal import Combine
 
 @MainActor
-final class UserViewModel: ObservableObject{
+final class UserViewModel: ObservableObject {
     @Published var users: [User] = []
     @Published var apiCallState: APICallState = .idle
     @Published var errorMessage: String?
@@ -17,12 +17,12 @@ final class UserViewModel: ObservableObject{
     private let networkDetection: NetworkDetectionProtocol
     
     init(userService: UserServiceProtocol = UserService(),
-         networkDetection: NetworkDetectionProtocol = NetworkDetection()){
+         networkDetection: NetworkDetectionProtocol = NetworkDetection()) {
         self.userService = userService
         self.networkDetection = networkDetection
     }
     
-    func fetchUser() async{
+    func fetchUser() async {
         apiCallState = .loading
         let isConnected = await networkDetection.isConnectedToInternet()
         guard isConnected else {
@@ -34,8 +34,7 @@ final class UserViewModel: ObservableObject{
             let userResults = try await userService.fetchUsers()
             apiCallState = .success
             self.users = userResults
-        }
-        catch{
+        } catch {
             apiCallState = .error
             self.errorMessage = error.localizedDescription
         }

@@ -12,9 +12,9 @@ enum ApiError: Error {
     case unknown(String)
 }
 
-extension ApiError{
-    var errorMessage: String{
-        switch self{
+extension ApiError {
+    var errorMessage: String {
+        switch self {
         case .invalidURL:
             return "Invalid URL"
         case .networkError:

@@ -13,16 +13,16 @@ struct LBGPOCApp: App {
     @State private var isJailBroken = false
     private let detection: JailBreakDetectionProtocol
     
-    init(){
+    init() {
         self.detection = JailBreakDetection()
         self.isJailBroken = detection.isJailBroken
     }
     
     var body: some Scene {
         WindowGroup {
-            if isJailBroken{
+            if isJailBroken {
                 JailBreakView()
-            } else{
+            } else {
                 UsersListView()
             }
         }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-class ApiClient : ApiClientProtocol {
+class ApiClient: ApiClientProtocol {
     
     private let session: URLSession
     init(session: URLSession = .shared) {
@@ -17,16 +17,15 @@ class ApiClient : ApiClientProtocol {
     func apiCall<T: Decodable>(endPoint: EndPoint) async throws -> T {
         let endPointURL = endPoint.url
         let (data, response) = try await session.data(from: endPointURL)
-        guard let http = response as? HTTPURLResponse else{
+        guard let http = response as? HTTPURLResponse else {
             throw ApiError.networkError
         }
-        guard 200..<300 ~= http.statusCode else{
+        guard 200..<300 ~= http.statusCode else {
             throw ApiError.serverError(http.statusCode)
         }
-        do{
+        do {
             return try JSONDecoder().decode(T.self, from: data)
-        }
-        catch{
+        } catch {
             throw ApiError.decodingError
         }
     }

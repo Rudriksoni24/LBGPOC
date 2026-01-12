@@ -6,7 +6,7 @@
 //
 import Foundation
 
-enum APICallState{
+enum APICallState {
     case idle
     case loading
     case success

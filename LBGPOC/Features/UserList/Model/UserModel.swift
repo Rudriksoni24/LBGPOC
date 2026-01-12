@@ -6,7 +6,7 @@
 //
 import Foundation
 
-struct User: Codable, Identifiable, Hashable{
+struct User: Codable, Identifiable, Hashable {
     var id: Int
     var name: String?
     var username: String?
@@ -15,7 +15,7 @@ struct User: Codable, Identifiable, Hashable{
     var address: Address?
 }
 
-struct Address: Codable, Hashable{
+struct Address: Codable, Hashable {
     var city: String?
     var zipcode: String?
 }

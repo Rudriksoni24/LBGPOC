@@ -9,12 +9,12 @@ import SwiftUI
 
 struct UserDetailsView: View {
     
-    let user : User
+    let user: User
     
     var body: some View {
-        Form{
-            Section(header: Text("Personal Information")){
-                HStack{
+        Form {
+            Section(header: Text("Personal Information")) {
+                HStack {
                     Image(systemName: "person.fill")
                         .foregroundColor(.blue)
                     Text("Name")
@@ -22,7 +22,7 @@ struct UserDetailsView: View {
                     Text(user.name ?? "")
                         .foregroundColor(.secondary)
                 }
-                HStack{
+                HStack {
                     Image(systemName: "at")
                         .foregroundColor(.blue)
                     Text("User Name")
@@ -30,8 +30,8 @@ struct UserDetailsView: View {
                     Text(user.username ?? "")
                 }
             }
-            Section(header: Text("Contact Information")){
-                HStack{
+            Section(header: Text("Contact Information")) {
+                HStack {
                     Image(systemName: "envelope.fill")
                         .foregroundColor(.green)
                     Text("Email")
@@ -39,7 +39,7 @@ struct UserDetailsView: View {
                     Text(user.email ?? "")
                         .foregroundColor(.secondary)
                 }
-                HStack{
+                HStack {
                     Image(systemName: "phone.fill")
                         .foregroundColor(.green)
                     Text("Phone")
@@ -47,8 +47,8 @@ struct UserDetailsView: View {
                     Text(user.phone ?? "")
                 }
             }
-            Section(header: Text("Address")){
-                HStack{
+            Section(header: Text("Address")) {
+                HStack {
                     Image(systemName: "mappin.and.ellipse")
                         .foregroundColor(.orange)
                     Text("City")
@@ -56,7 +56,7 @@ struct UserDetailsView: View {
                     Text(user.address?.city ?? "")
                         .foregroundColor(.secondary)
                 }
-                HStack{
+                HStack {
                     Image(systemName: "location.fill")
                         .foregroundColor(.orange)
                     Text("Zipcode")

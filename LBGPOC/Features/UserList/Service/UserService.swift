@@ -7,11 +7,11 @@
 
 import Foundation
 
-protocol UserServiceProtocol{
+protocol UserServiceProtocol {
     func fetchUsers() async throws -> [User]
 }
 
-class UserService: UserServiceProtocol{
+class UserService: UserServiceProtocol {
     
     let apiClient: ApiClientProtocol
     
@@ -20,13 +20,12 @@ class UserService: UserServiceProtocol{
     }
     
     func fetchUsers() async throws -> [User] {
-        do{
-            let endPoint:EndPoint = .User
-            let response : [User] = try await apiClient.apiCall(endPoint: endPoint)
+        do {
+            let endPoint: EndPoint = .user
+            let response: [User] = try await apiClient.apiCall(endPoint: endPoint)
             return response
-        }
-        catch let apiError as ApiError{
-            switch apiError{
+        } catch let apiError as ApiError {
+            switch apiError {
             case .invalidURL:
                 throw ApiError.invalidURL
             case .decodingError:
@@ -38,8 +37,7 @@ class UserService: UserServiceProtocol{
             case .unknown(let message):
                 throw ApiError.unknown(message)
             }
-        }
-        catch {
+        } catch {
             throw ApiError.unknown(error.localizedDescription)
         }
     }

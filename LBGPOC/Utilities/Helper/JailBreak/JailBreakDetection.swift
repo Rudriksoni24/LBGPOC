@@ -6,8 +6,8 @@
 //
 import Foundation
 
-protocol JailBreakDetectionProtocol{
-    var isJailBroken:Bool { get }
+protocol JailBreakDetectionProtocol {
+    var isJailBroken: Bool { get }
 }
 
 class JailBreakDetection: JailBreakDetectionProtocol {
@@ -26,7 +26,7 @@ class JailBreakDetection: JailBreakDetectionProtocol {
         self.fileManager = fileManager
     }
     
-    var isJailBroken: Bool{
+    var isJailBroken: Bool {
 #if targetEnvironment(simulator)
         return false
 #else
