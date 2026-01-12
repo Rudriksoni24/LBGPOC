@@ -37,6 +37,9 @@ struct UsersListView: View {
                 .navigationLinkIndicatorVisibility(.hidden)
                 .scrollContentBackground(.hidden)
             }
+            .navigationDestination(for: User.self) { user in
+                UserDetailsView(user: user)
+            }
         case .error:
             ErrorView(errorMessage: usersVM.errorMessage ?? "Unknown Error Occurred. Please try after sometime")
         }

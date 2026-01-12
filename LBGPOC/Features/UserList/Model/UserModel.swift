@@ -17,5 +17,5 @@ struct User: Codable, Identifiable, Hashable{
 
 struct Address: Codable, Hashable{
     var city: String?
-    var zipCode: String?
+    var zipcode: String?
 }

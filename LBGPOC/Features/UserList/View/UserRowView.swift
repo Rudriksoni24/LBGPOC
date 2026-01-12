@@ -31,5 +31,5 @@ struct UserRowView: View {
 }
 
 #Preview {
-    UserRowView(user: User(id: 1, name: "Rudrik", username: "rudrik", email: "rudriksoni@gmail.com", phone: "8460394107", address: Address(city: "Pune", zipCode: "411057")))
+    UserRowView(user: User(id: 1, name: "Rudrik", username: "rudrik", email: "rudriksoni@gmail.com", phone: "8460394107", address: Address(city: "Pune", zipcode: "411057")))
 }
