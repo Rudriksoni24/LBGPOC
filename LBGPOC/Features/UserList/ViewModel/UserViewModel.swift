@@ -14,13 +14,22 @@ final class UserViewModel: ObservableObject{
     @Published var errorMessage: String?
     
     private var userService: UserServiceProtocol
+    private let networkDetection: NetworkDetectionProtocol
     
-    init(userService: UserServiceProtocol = UserService()){
+    init(userService: UserServiceProtocol = UserService(),
+         networkDetection: NetworkDetectionProtocol = NetworkDetection()){
         self.userService = userService
+        self.networkDetection = networkDetection
     }
     
     func fetchUser() async{
         apiCallState = .loading
+        let isConnected = await networkDetection.isConnectedToInternet()
+        guard isConnected else {
+            apiCallState = .error
+            self.errorMessage = ApiError.networkError.errorMessage
+            return
+        }
         do {
             let userResults = try await userService.fetchUsers()
             apiCallState = .success

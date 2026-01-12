@@ -16,7 +16,7 @@ struct ErrorView: View {
                 .foregroundColor(.red)
             Text(errorMessage)
                 .multilineTextAlignment(.center)
-                .foregroundColor(.secondary)
+                .foregroundColor(.primary)
         }
     }
 }

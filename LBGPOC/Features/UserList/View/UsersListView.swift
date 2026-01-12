@@ -13,7 +13,6 @@ struct UsersListView: View {
     var body: some View {
         NavigationStack {
             mainListView
-                .navigationTitle("Users")
         }
         .task {
             await usersVM.fetchUser()
@@ -27,6 +26,7 @@ struct UsersListView: View {
             Color.clear
         case .loading:
             LoadingView()
+                .navigationTitle("Users")
         case .success:
             List(usersVM.users) { user in
                 NavigationLink(value: user) {
@@ -37,6 +37,7 @@ struct UsersListView: View {
                 .navigationLinkIndicatorVisibility(.hidden)
                 .scrollContentBackground(.hidden)
             }
+            .navigationTitle("Users")
             .navigationDestination(for: User.self) { user in
                 UserDetailsView(user: user)
             }
