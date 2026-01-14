@@ -36,6 +36,8 @@ class UserService: UserServiceProtocol {
                 throw ApiError.serverError(code)
             case .unknown(let message):
                 throw ApiError.unknown(message)
+            case .none:
+                throw ApiError.none
             }
         } catch {
             throw ApiError.unknown(error.localizedDescription)

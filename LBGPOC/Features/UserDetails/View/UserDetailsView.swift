@@ -13,65 +13,65 @@ struct UserDetailsView: View {
     
     var body: some View {
         Form {
-            Section(header: Text("Personal Information")) {
+            Section(header: Text(Strings.Section.personalInfo)) {
                 HStack {
                     Image(systemName: "person.fill")
                         .foregroundColor(.blue)
-                    Text("Name")
+                    Text(Strings.UserDetails.name)
                     Spacer()
                     Text(user.name ?? "")
                         .foregroundColor(.secondary)
-                        .accessibilityIdentifier("nameValue")
+                        .accessibilityIdentifier(Strings.UserDetailsIdentifiers.nameValueId)
                 }
                 HStack {
                     Image(systemName: "at")
                         .foregroundColor(.blue)
-                    Text("User Name")
+                    Text(Strings.UserDetails.username)
                     Spacer()
                     Text(user.username ?? "")
-                        .accessibilityIdentifier("userNameValue")
+                        .accessibilityIdentifier(Strings.UserDetailsIdentifiers.usernameValueId)
                 }
             }
-            Section(header: Text("Contact Information")) {
+            Section(header: Text(Strings.Section.contactInfo)) {
                 HStack {
                     Image(systemName: "envelope.fill")
                         .foregroundColor(.green)
-                    Text("Email")
+                    Text(Strings.UserDetails.email)
                     Spacer()
                     Text(user.email ?? "")
                         .foregroundColor(.secondary)
-                        .accessibilityIdentifier("userEmailValue")
+                        .accessibilityIdentifier(Strings.UserDetailsIdentifiers.emailValueId)
                 }
                 HStack {
                     Image(systemName: "phone.fill")
                         .foregroundColor(.green)
-                    Text("Phone")
+                    Text(Strings.UserDetails.phone)
                     Spacer()
                     Text(user.phone ?? "")
-                        .accessibilityIdentifier("userPhoneValue")
+                        .accessibilityIdentifier(Strings.UserDetailsIdentifiers.phoneValueId)
                 }
             }
-            Section(header: Text("Address")) {
+            Section(header: Text(Strings.Section.address)) {
                 HStack {
                     Image(systemName: "mappin.and.ellipse")
                         .foregroundColor(.orange)
-                    Text("City")
+                    Text(Strings.UserDetails.city)
                     Spacer()
                     Text(user.address?.city ?? "")
                         .foregroundColor(.secondary)
-                        .accessibilityIdentifier("userCityValue")
+                        .accessibilityIdentifier(Strings.UserDetailsIdentifiers.cityValueId)
                 }
                 HStack {
                     Image(systemName: "location.fill")
                         .foregroundColor(.orange)
-                    Text("Zipcode")
+                    Text(Strings.UserDetails.zipcode)
                     Spacer()
                     Text(user.address?.zipcode ?? "")
-                        .accessibilityIdentifier("userZipcodeValue")
+                        .accessibilityIdentifier(Strings.UserDetailsIdentifiers.zipcodeValueId)
                 }
             }
         }
-        .navigationTitle("User Profile")
+        .navigationTitle(Strings.Title.userProfile)
     }
 }
 

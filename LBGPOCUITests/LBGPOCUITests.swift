@@ -6,6 +6,7 @@
 //
 
 import XCTest
+@testable import LBGPOC
 
 final class LBGPOCUITests: XCTestCase {
 

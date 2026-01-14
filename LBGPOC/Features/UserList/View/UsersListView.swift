@@ -26,7 +26,7 @@ struct UsersListView: View {
             Color.clear
         case .loading:
             LoadingView()
-                .navigationTitle("Users")
+                .navigationTitle(Strings.UserDetailsIdentifiers.userDetailsId)
         case .success:
             List(usersVM.users) { user in
                 NavigationLink(value: user) {
@@ -38,13 +38,13 @@ struct UsersListView: View {
                 .scrollContentBackground(.hidden)
                 .accessibilityIdentifier("userRow_\(user.id)")
             }
-            .navigationTitle("Users")
+            .navigationTitle(Strings.Title.users)
             .navigationDestination(for: User.self) { user in
                 UserDetailsView(user: user)
-                    .accessibilityIdentifier("UserDetailsView")
+                    .accessibilityIdentifier(Strings.UserDetailsIdentifiers.userDetailsId)
             }
         case .error:
-            ErrorView(errorMessage: usersVM.errorMessage ?? "Unknown Error Occurred. Please try after sometime")
+            ErrorView(errorMessage: (usersVM.errorMessage ?? ApiError.none.errorDescription) ?? "")
         }
     }
 }

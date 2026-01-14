@@ -7,7 +7,6 @@
 import Foundation
 internal import Combine
 
-@MainActor
 final class UserViewModel: ObservableObject {
     @Published var users: [User] = []
     @Published var apiCallState: APICallState = .idle
@@ -22,6 +21,7 @@ final class UserViewModel: ObservableObject {
         self.networkDetection = networkDetection
     }
     
+    @MainActor
     func fetchUser() async {
         apiCallState = .loading
         let isConnected = await networkDetection.isConnectedToInternet()

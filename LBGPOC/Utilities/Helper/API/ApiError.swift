@@ -12,6 +12,7 @@ enum ApiError: Error, Equatable, LocalizedError {
     case decodingError
     case serverError(Int)
     case unknown(String)
+    case none
 }
 
 extension ApiError {
@@ -27,6 +28,8 @@ extension ApiError {
             return "Server Error with code: \(code)"
         case .unknown(let message):
             return "Unknown error has occured: \(message)"
+        case .none:
+            return "Unknown Error Occurred. Please try after sometime"
         }
     }
 }
