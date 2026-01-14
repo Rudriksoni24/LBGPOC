@@ -21,7 +21,7 @@ struct UserRowView: View {
                 .font(.headline)
                 .foregroundColor(.primary)
             Spacer()
-            Image(systemName: "chevron.right")
+            Image(systemName: Images.UserListRow.ChevronRight)
                 .padding()
                 .font(.headline)
                 .foregroundColor(.primary)

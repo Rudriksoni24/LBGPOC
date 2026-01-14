@@ -13,16 +13,16 @@ struct JailBreakView: View {
             Color.red.ignoresSafeArea()
             
             VStack(spacing: 20) {
-                Image(systemName: "exclamationmark.triangle.fill")
+                Image(systemName: Images.Common.errorExclamationMarkFill)
                     .font(.system(size: 80))
                     .foregroundColor(.white)
                 
-                Text("Jailbreak Detected")
+                Text(Strings.ViewStrings.jailBreakTitle)
                     .font(.largeTitle)
                     .fontWeight(.bold)
                     .foregroundColor(.white)
                 
-                Text("This app cannot run on jailbroken devices")
+                Text(Strings.ViewStrings.jailBreakDescription)
                     .font(.title2)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white)

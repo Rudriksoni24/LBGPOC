@@ -15,7 +15,7 @@ struct UserDetailsView: View {
         Form {
             Section(header: Text(Strings.Section.personalInfo)) {
                 HStack {
-                    Image(systemName: "person.fill")
+                    Image(systemName: Images.UserDetails.NameImage)
                         .foregroundColor(.blue)
                     Text(Strings.UserDetails.name)
                     Spacer()
@@ -24,7 +24,7 @@ struct UserDetailsView: View {
                         .accessibilityIdentifier(Strings.UserDetailsIdentifiers.nameValueId)
                 }
                 HStack {
-                    Image(systemName: "at")
+                    Image(systemName: Images.UserDetails.UserNameImage)
                         .foregroundColor(.blue)
                     Text(Strings.UserDetails.username)
                     Spacer()
@@ -34,7 +34,7 @@ struct UserDetailsView: View {
             }
             Section(header: Text(Strings.Section.contactInfo)) {
                 HStack {
-                    Image(systemName: "envelope.fill")
+                    Image(systemName: Images.UserDetails.EmailImage)
                         .foregroundColor(.green)
                     Text(Strings.UserDetails.email)
                     Spacer()
@@ -43,7 +43,7 @@ struct UserDetailsView: View {
                         .accessibilityIdentifier(Strings.UserDetailsIdentifiers.emailValueId)
                 }
                 HStack {
-                    Image(systemName: "phone.fill")
+                    Image(systemName: Images.UserDetails.PhoneImage)
                         .foregroundColor(.green)
                     Text(Strings.UserDetails.phone)
                     Spacer()
@@ -53,7 +53,7 @@ struct UserDetailsView: View {
             }
             Section(header: Text(Strings.Section.address)) {
                 HStack {
-                    Image(systemName: "mappin.and.ellipse")
+                    Image(systemName: Images.UserDetails.CityImage)
                         .foregroundColor(.orange)
                     Text(Strings.UserDetails.city)
                     Spacer()
@@ -62,7 +62,7 @@ struct UserDetailsView: View {
                         .accessibilityIdentifier(Strings.UserDetailsIdentifiers.cityValueId)
                 }
                 HStack {
-                    Image(systemName: "location.fill")
+                    Image(systemName: Images.UserDetails.ZipcodeImage)
                         .foregroundColor(.orange)
                     Text(Strings.UserDetails.zipcode)
                     Spacer()

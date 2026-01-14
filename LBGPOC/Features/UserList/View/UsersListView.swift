@@ -36,7 +36,7 @@ struct UsersListView: View {
                 .listRowSeparator(.hidden)
                 .navigationLinkIndicatorVisibility(.hidden)
                 .scrollContentBackground(.hidden)
-                .accessibilityIdentifier("userRow_\(user.id)")
+                .accessibilityIdentifier("\(Strings.CommonIdentifiers.userRowId)\(user.id)")
             }
             .navigationTitle(Strings.Title.users)
             .navigationDestination(for: User.self) { user in

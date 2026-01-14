@@ -11,8 +11,8 @@ struct LoadingView: View {
     var body: some View {
         VStack {
             ProgressView()
-            Text("Please Wait ...")
-                .accessibilityIdentifier("loadingText")
+            Text(Strings.ViewStrings.loadingDescription)
+                .accessibilityIdentifier(Strings.CommonIdentifiers.loadingTextId)
                 .foregroundColor(.secondary)
                 .padding(.top)
         }

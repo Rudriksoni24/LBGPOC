@@ -11,7 +11,7 @@ struct ErrorView: View {
     let errorMessage: String
     var body: some View {
         VStack {
-            Image(systemName: "exclamationmark.triangle")
+            Image(systemName: Images.Common.errorExclamationMark)
                 .font(.system(size: 50))
                 .foregroundColor(.red)
             Text(errorMessage)
@@ -22,5 +22,5 @@ struct ErrorView: View {
 }
 
 #Preview {
-    ErrorView(errorMessage: "Something went wrong")
+    ErrorView(errorMessage: Strings.ViewStrings.commonErrorMessage)
 }

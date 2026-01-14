@@ -35,4 +35,17 @@ enum Strings {
         static let cityValueId = "userCityValue"
         static let zipcodeValueId = "userZipcodeValue"
     }
+    
+    enum ViewStrings {
+        static let commonErrorMessage = "Something went wrong"
+        static let jailBreakTitle = "Jailbreak Detected"
+        static let jailBreakDescription = "This app cannot run on jailbroken devices"
+        static let loadingDescription = "Please Wait ..."
+    }
+    
+    enum CommonIdentifiers {
+        static let userRowId = "userRow_"
+        static let loadingTextId = "loadingText"
+    }
+    
 }
